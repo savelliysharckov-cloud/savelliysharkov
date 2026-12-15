@@ -46,7 +46,7 @@ async function snapshot(c) {
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   const c = store();
-  if (!c) return res.status(503).json({ ok: false, error: 'no-store' });
+  if (!c) return res.status(200).json({ ok: false, error: 'no-store' });
   try {
     if (req.method === 'POST') {
       let b = req.body;
