@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Гонка Ртуть</title>
+<title>Mercury</title>
 <meta name="theme-color" content="#040908">
-<meta name="description" content="Ночная гонка в потоке машин: мокрое шоссе, ртутные фонари, обгоны впритирку и встречка. Играется пальцами на телефоне.">
-<meta property="og:title" content="Ртуть — ночная гонка">
-<meta property="og:description" content="Мокрое шоссе, ртутные фонари, обгоны впритирку. Играется пальцами на телефоне.">
+<meta name="description" content="Night traffic racing: wet highway, mercury streetlights, close passes and the oncoming lane. Played with your thumbs on a phone.">
+<meta property="og:title" content="Mercury — night traffic">
+<meta property="og:description" content="Wet highway, mercury streetlights, close passes. Played with your thumbs on a phone.">
 <meta property="og:image" content="https://savelliysharkov.vercel.app/rtut/icon-512.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Ртуть">
+<meta name="apple-mobile-web-app-title" content="Mercury">
 <link rel="apple-touch-icon" href="/rtut/icon-180.png">
 <link rel="icon" type="image/png" href="/rtut/icon-192.png">
 <link rel="manifest" href="/rtut/manifest.webmanifest">
@@ -45,7 +45,7 @@ button:focus-visible{outline:2px solid var(--hg);outline-offset:2px}
 #flash{background:var(--red);opacity:0}
 </style>
 <main id="stage">
-<canvas id="cv" aria-label="Ночная трасса"></canvas>
+<canvas id="cv" aria-label="Night highway"></canvas>
 <div class="fx" id="vig"></div><div class="fx" id="scan"></div><div class="fx" id="grain"></div><div class="fx" id="nos"></div><div class="fx" id="dmg"></div><div class="fx" id="flash"></div>
 
 <style>
@@ -83,12 +83,12 @@ button:focus-visible{outline:2px solid var(--hg);outline-offset:2px}
 </style>
 <section id="hud">
 <div class="hl"><b id="hScore">0</b><span id="hCombo"></span></div>
-<div class="hr"><span>Рекорд <b id="hBest">0</b></span><button id="bPause" aria-label="Пауза"></button></div>
-<div id="hOnc">Встречка ×2</div>
+<div class="hr"><span>Best <b id="hBest">0</b></span><button id="bPause" aria-label="Pause"></button></div>
+<div id="hOnc">Oncoming ×2</div>
 <div id="pops"></div>
-<div class="spd"><b id="hSpd">0</b><span>км/ч · передача <i id="hGear">1</i></span><div class="bar"><i id="hRpm"></i></div><div class="bar r"><i id="hInt"></i></div></div>
-<button id="nitro" aria-label="Ускорение"><i id="nFill"></i><span>N₂O</span></button>
-<div id="hints"><span>Руль: веди пальцем влево‑вправо</span><span class="r">Тормоз: держи палец</span></div>
+<div class="spd"><b id="hSpd">0</b><span>km/h · gear <i id="hGear">1</i></span><div class="bar"><i id="hRpm"></i></div><div class="bar r"><i id="hInt"></i></div></div>
+<button id="nitro" aria-label="Boost"><i id="nFill"></i><span>N₂O</span></button>
+<div id="hints"><span>Steer: slide your left thumb</span><span class="r">Brake: hold your right thumb</span></div>
 </section>
 
 <style>
@@ -116,31 +116,31 @@ button:focus-visible{outline:2px solid var(--hg);outline-offset:2px}
 </style>
 <section class="pnl" id="menu">
 <div class="mbox">
-<h1>Ртуть</h1>
-<p class="sub">Ночной поток, мокрый асфальт, ртутные фонари. Обгоняй впритирку, и очки умножаются.</p>
+<h1>Mercury</h1>
+<p class="sub">Night traffic, wet asphalt, mercury streetlights. Pass close and your points multiply.</p>
 <div class="opts">
-<div class="seg" id="segMode"><button data-v="two">Встречка</button><button data-v="one">Шоссе</button></div>
-<div class="seg" id="segCam"><button data-v="drone">Дрон</button><button data-v="chase">Сзади</button></div>
-<button class="tog" id="bSound">Звук: вкл</button>
+<div class="seg" id="segMode"><button data-v="two">Two-way</button><button data-v="one">Highway</button></div>
+<div class="seg" id="segCam"><button data-v="drone">Drone</button><button data-v="chase">Chase</button></div>
+<button class="tog" id="bSound">Sound: on</button>
 </div>
-<button class="go" id="bGo">Поехали</button>
-<p class="help">Газ автоматический. Левый палец ведёт руль, правый держишь, чтобы тормозить. N₂O копится за обгоны впритирку, на встречке очки вдвое больше.</p>
-<p class="rec">Рекорд <b id="mBest">0</b></p>
+<button class="go" id="bGo">Drive</button>
+<p class="help">Throttle is automatic. Slide your left thumb to steer, hold your right thumb to brake. N₂O charges from close passes; the oncoming lane doubles your points.</p>
+<p class="rec">Best <b id="mBest">0</b></p>
 </div>
 </section>
 <section class="pnl hide" id="pause">
 <div class="mbox">
-<h2>Пауза</h2>
-<button class="go" id="bRes">Продолжить</button>
-<button class="tog" id="bMenu1">В меню</button>
+<h2>Paused</h2>
+<button class="go" id="bRes">Resume</button>
+<button class="tog" id="bMenu1">Menu</button>
 </div>
 </section>
 <section class="pnl hide" id="over">
 <div class="mbox">
-<h2 id="oT">Разбит</h2>
-<div class="stats"><div><span>Счёт</span><b id="oScore">0</b></div><div><span>Рекорд</span><b id="oBest">0</b></div><div><span>Путь</span><b id="oDist">0</b></div><div><span>Максимум</span><b id="oMax">0</b></div><div><span>Впритирку</span><b id="oNear">0</b></div><div><span>Время</span><b id="oTime">0</b></div></div>
-<button class="go" id="bAgain">Ещё раз</button>
-<button class="tog" id="bMenu2">В меню</button>
+<h2 id="oT">Wrecked</h2>
+<div class="stats"><div><span>Score</span><b id="oScore">0</b></div><div><span>Best</span><b id="oBest">0</b></div><div><span>Distance</span><b id="oDist">0</b></div><div><span>Top speed</span><b id="oMax">0</b></div><div><span>Close passes</span><b id="oNear">0</b></div><div><span>Time</span><b id="oTime">0</b></div></div>
+<button class="go" id="bAgain">Again</button>
+<button class="tog" id="bMenu2">Menu</button>
 </div>
 </section>
 </main>
@@ -156,7 +156,7 @@ let R=mkRng((Math.random()*4294967296)>>>0);
 const rr=(a,b)=>a+(b-a)*R(),ri=(a,b)=>a+Math.floor(R()*(b-a+1)),pick=a=>a[Math.floor(R()*a.length)];
 function h2(a,b){let h=(Math.imul(a|0,374761393)+Math.imul(b|0,668265263))|0;h=Math.imul(h^(h>>>13),1274126177);h^=h>>>16;return(h>>>0)/4294967296;}
 const LS={get(k,d){try{const v=localStorage.getItem('rtut.'+k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem('rtut.'+k,JSON.stringify(v));}catch(e){}}};
-const fmt=x=>Math.floor(Math.max(0,x)).toLocaleString('ru-RU');
+const fmt=x=>Math.floor(Math.max(0,x)).toLocaleString('en-US');
 
 /* ---------- world constants ---------- */
 const LW=3.5,RH=7,WALL=8.4,SEG=6,NSEG=80,BACK=30,DRAW=440,NEAR=.4,LSP=40,G=9.81,STEP=1/120;
@@ -185,7 +185,7 @@ const PL={merc:poolS(80,225,175),red:poolS(255,40,70),ice:poolS(190,220,255),amb
 const BM={ice:beamS(215,235,255),merc:beamS(120,240,200),amber:beamS(255,170,90),blue:beamS(110,170,255)};
 function puffS(r,g,b){const c=mk(64,64),x=c.getContext('2d'),gr=x.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,`rgba(${r},${g},${b},.9)`);gr.addColorStop(.5,`rgba(${r},${g},${b},.35)`);gr.addColorStop(1,`rgba(${r},${g},${b},0)`);x.fillStyle=gr;x.fillRect(0,0,64,64);return c;}
 const PF=[null,puffS(150,165,160),puffS(200,222,215)];
-const SIGNS=[['АПТЕКА',[110,255,200]],['ОТЕЛЬ',[255,45,85]],['ЛОМБАРД',[230,245,255]],['КИНО',[255,45,85]],['БАР',[110,255,200]],['24 ЧАСА',[230,245,255]],['MOTEL',[255,45,85]],['РЕМОНТ',[110,255,200]]];
+const SIGNS=[['PHARMACY',[110,255,200]],['HOTEL',[255,45,85]],['PAWN',[230,245,255]],['CINEMA',[255,45,85]],['BAR',[110,255,200]],['24H',[230,245,255]],['MOTEL',[255,45,85]],['REPAIR',[110,255,200]]];
 let SGS=[],GP=[],SKY=null,SKYB=[];
 function signS(txt,c){const ch=[...txt.replace(/ /g,'')],lh=50,w=80,h=ch.length*lh+28,cvs=mk(w,h),x=cvs.getContext('2d'),col=`rgb(${c[0]},${c[1]},${c[2]})`;
  x.fillStyle='#070a0a';x.fillRect(0,0,w,h);x.strokeStyle=`rgba(${c[0]},${c[1]},${c[2]},.55)`;x.lineWidth=2;x.strokeRect(5,5,w-10,h-10);
@@ -202,7 +202,7 @@ function skyS(){const w=1024,h=220,c=mk(w,h),x=c.getContext('2d'),r2=mkRng(9),bl
  SKYB=[];for(const sh of [-w,0,w]){for(const [bx,bw,bh,q] of bl){const X=bx+sh;x.fillStyle='#040a09';x.fillRect(X,h-bh,bw,bh);if(q>.72)x.fillRect(X+bw/2-1,h-bh-20*q,2,20*q);}}
  for(const [bx,bw,bh,q] of bl){const n=Math.floor(bw*bh/80*(.25+q*.5)),wr=mkRng(Math.floor(bx*7+3));for(let i=0;i<n;i++){const wx=bx+2+wr()*(bw-4),wy=h-bh+3+wr()*(bh-5),k=wr();x.fillStyle=k<.62?'rgba(140,255,210,.42)':k<.88?'rgba(225,238,255,.4)':'rgba(255,60,90,.45)';for(const sh of [-w,0,w])x.fillRect(Math.round(wx+sh),Math.round(wy),1.5,1);}if(q>.72)SKYB.push([bx+bw/2,h-bh-20*q,r2()*6]);}
  return c;}
-function textSprites(){if(SGS.length)return;SGS=SIGNS.map(s=>signS(s[0],s[1]));GP=[panelS([['Центр','↑'],['Порт','→']]),panelS([['Аэропорт','↗ 18']]),ledS('ВЫ В КАДРЕ')];}
+function textSprites(){if(SGS.length)return;SGS=SIGNS.map(s=>signS(s[0],s[1]));GP=[panelS([['Downtown','↑'],['Harbor','→']]),panelS([['Airport','↗ 18']]),ledS('ON CAMERA')];}
 function grainURL(){const s=128,c=mk(s,s),x=c.getContext('2d'),im=x.createImageData(s,s),d=im.data;for(let i=0;i<d.length;i+=4){const v=Math.random()*255|0;d[i]=d[i+1]=d[i+2]=v;d[i+3]=Math.random()<.5?48:0;}x.putImageData(im,0,0);return c.toDataURL('image/png');}
 
 /* ---------- road ---------- */
@@ -401,7 +401,7 @@ function scoring(dt){const kmh=Math.max(0,pl.u)*3.6;maxSpd=Math.max(maxSpd,kmh);
  for(const c of cars){const rel=c.s-pl.s;
   if(c.rel>0&&rel<=0&&!c.dyn&&!c.touched){const gap=Math.abs(c.d-pl.d)-(c.wid/2+.97),rv=Math.abs(pvz-c.v);
    if(gap<1.25&&rv>9){combo++;comboT=3.5;const pts=Math.round((80+(1.25-Math.max(0,gap))*260)*(c.dir<0?2:1))*combo;score+=pts;nearN++;
-    nitro=Math.min(1,nitro+.12+(c.dir<0?.08:0));pop((c.dir<0?'Встречный +':'Впритирку +')+fmt(pts)+(combo>1?' ×'+combo:''),c.dir<0?'w':'');sfxWhoosh(c.d<pl.d?-.7:.7,rv);haptic();}}
+    nitro=Math.min(1,nitro+.12+(c.dir<0?.08:0));pop((c.dir<0?'Oncoming +':'Close pass +')+fmt(pts)+(combo>1?' ×'+combo:''),c.dir<0?'w':'');sfxWhoosh(c.d<pl.d?-.7:.7,rv);haptic();}}
   c.rel=rel;}}
 function wreck(){state='wreck';integ=0;tScale=.28;wreckT=0;flash(.8);sfxCrash(14);haptic();hornStop();V.shake=1.4;
  newRec=score>best;if(newRec){best=Math.floor(score);LS.set('best',best);}}
@@ -734,14 +734,14 @@ let hapT=0;function haptic(){const n=performance.now();if(n-hapT<90)return;hapT=
 const show=(id,on)=>$(id).classList.toggle('hide',!on);
 const saveCfg=()=>LS.set('cfg',cfg);
 function setSeg(id,key){$(id).querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b.dataset.v===cfg[key]);b.onclick=()=>{if(cfg[key]===b.dataset.v)return;cfg[key]=b.dataset.v;saveCfg();setSeg(id,key);if(key==='mode'&&state==='menu')resetWorld();audioInit();sfxUI();};});}
-function updSoundBtn(){$('bSound').textContent='Звук: '+(cfg.sound?'вкл':'выкл');}
+function updSoundBtn(){$('bSound').textContent='Sound: '+(cfg.sound?'on':'off');}
 function startGame(){resetWorld();state='play';score=0;combo=0;comboT=0;nitro=.35;integ=100;startS=pl.s;maxSpd=0;nearN=0;runT=0;tScale=1;inp.ts=inp.tb=null;inp.nit=false;onc=false;
  show('menu',false);show('pause',false);show('over',false);$('hud').classList.add('on');$('hints').classList.remove('off');hintT=0;$('pops').textContent='';}
 function pauseGame(){if(state!=='play')return;state='pause';inp.ts=inp.tb=null;inp.nit=false;hornStop();show('pause',true);try{if(AU.ctx)AU.ctx.suspend();}catch(e){}}
 function resumeGame(){if(state!=='pause')return;state='play';show('pause',false);audioInit();}
 function toMenu(){state='menu';tScale=1;resetWorld();show('pause',false);show('over',false);show('menu',true);$('hud').classList.remove('on');$('mBest').textContent=fmt(best);audioInit();}
-function showOver(){$('oT').textContent=newRec?'Новый рекорд':'Разбит';$('oScore').textContent=fmt(score);$('oBest').textContent=fmt(best);$('oDist').textContent=((pl.s-startS)/1000).toFixed(1).replace('.',',')+' км';
- $('oMax').textContent=Math.round(maxSpd)+' км/ч';$('oNear').textContent=nearN;const m=Math.floor(runT/60),s=Math.floor(runT%60);$('oTime').textContent=m+':'+String(s).padStart(2,'0');
+function showOver(){$('oT').textContent=newRec?'New best':'Wrecked';$('oScore').textContent=fmt(score);$('oBest').textContent=fmt(best);$('oDist').textContent=((pl.s-startS)/1000).toFixed(1)+' km';
+ $('oMax').textContent=Math.round(maxSpd)+' km/h';$('oNear').textContent=nearN;const m=Math.floor(runT/60),s=Math.floor(runT%60);$('oTime').textContent=m+':'+String(s).padStart(2,'0');
  $('hud').classList.remove('on');show('over',true);$('mBest').textContent=fmt(best);}
 $('bGo').onclick=()=>{audioInit();sfxUI();startGame();};
 $('bAgain').onclick=()=>{audioInit();startGame();};
@@ -765,7 +765,7 @@ function boot(data){const saved=Object.assign({},LS.get('cfg',{}),(data&&data.cf
  best=Math.max(+LS.get('best',0)||0,+((data&&data.best)||0));
  try{window.claude?.hot?.snapshot?.(()=>({best,cfg:{mode:cfg.mode,cam:cfg.cam,sound:cfg.sound}}));}catch(e){}
  $('grain').style.backgroundImage=`url(${grainURL()})`;SKY=skyS();
- const fl=(document.fonts&&document.fonts.load)?Promise.all([document.fonts.load('600 42px Oswald','АБВ'),document.fonts.load('500 38px Oswald','Центр')]):Promise.resolve();
+ const fl=(document.fonts&&document.fonts.load)?Promise.all([document.fonts.load('600 42px Oswald','ABC'),document.fonts.load('500 38px Oswald','Downtown')]):Promise.resolve();
  Promise.race([fl,new Promise(r=>setTimeout(r,1800))]).then(textSprites,textSprites);
  setSeg('segMode','mode');setSeg('segCam','cam');updSoundBtn();$('mBest').textContent=fmt(best);
  resize();resetWorld();requestAnimationFrame(loop);
